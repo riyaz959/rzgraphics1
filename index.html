@@ -8,12 +8,12 @@
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="MD Riyaz Molla — Graphic Designer"/>
 <meta property="og:description" content="Commercial design work across posters, ads, branding and social media campaigns."/>
-<meta property="og:image" content="images/profile.jpg"/>
+<meta property="og:image" content="https://rzgraphics1.vercel.app/images/profile.jpg"/>
 <meta property="og:url" content="https://rzgraphics1.vercel.app/"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="MD Riyaz Molla — Graphic Designer"/>
 <meta name="twitter:description" content="Commercial design work across posters, ads, branding and social media campaigns."/>
-<meta name="twitter:image" content="images/profile.jpg"/>
+<meta name="twitter:image" content="https://rzgraphics1.vercel.app/images/profile.jpg"/>
 <link rel="icon" type="image/webp" href="images/logo-new.webp"/>
 <link rel="apple-touch-icon" href="images/logo-new.webp"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -25,7 +25,7 @@
   --bg:#030303;--bg2:#080808;--surface:#0d0d0d;--surface2:#141414;
   --border:#1a1a1a;--border2:#222;
   --blue:#4C55C4;--blue-h:#3A3F8F;--cyan:#E23570;--purple:#963CA0;--orange:#F3752A;--green:#22c55e;
-  --text:#f0f0f0;--text2:#888;--text3:#444;
+  --text:#f0f0f0;--text2:#888;--text3:#666;
   --r:14px;--r-sm:8px;
   --ease:cubic-bezier(0.4,0,0.2,1);
 }
@@ -1250,6 +1250,123 @@ body.bn [data-lang="en"]{display:none}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:duration:0.01ms!important}
 }
+
+/* ═══ Glass-card polish, original brand colors kept ═══ */
+body{background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(76,85,196,.14),transparent 60%),var(--bg) fixed}
+.hero-eyebrow{box-shadow:0 0 24px rgba(76,85,196,.15) inset}
+.btn-primary{border-radius:12px;box-shadow:0 8px 30px rgba(76,85,196,.28)}
+.btn-secondary{border-radius:12px;border-color:rgba(76,85,196,.35);background:rgba(76,85,196,.05)}
+.pcard,.skill-card,.hero-card,.ci-item{background:linear-gradient(160deg,rgba(76,85,196,.08),rgba(13,13,13,.85) 55%);border:1px solid rgba(76,85,196,.22);border-radius:18px;backdrop-filter:blur(8px)}
+.pcard:hover,.skill-card:hover{border-color:rgba(150,60,160,.55);box-shadow:0 18px 60px rgba(76,85,196,.16)}
+#navbar{background:rgba(3,3,3,.72);border-bottom:1px solid rgba(76,85,196,.16);backdrop-filter:blur(14px)}
+
+/* ═══ Layout redesign (MISUN-inspired, original colors) ═══ */
+/* Hero: portrait card becomes a glowing circular portrait with floating white badges */
+.hero-card{background:none!important;border:none!important;backdrop-filter:none!important;box-shadow:none!important;overflow:visible!important}
+.hero-card-visual{position:relative;overflow:visible!important;background:none!important;border:none!important;padding:34px 0 8px}
+.avatar-wrap{position:relative;margin:0 auto 18px}
+.avatar-inner{box-shadow:0 0 0 8px rgba(76,85,196,.18),0 0 0 9px rgba(76,85,196,.5),0 0 90px rgba(76,85,196,.45),0 0 160px rgba(150,60,160,.25)!important}
+.avatar-wrap::before{content:'';position:absolute;inset:-34px;border-radius:50%;border:1.5px dashed rgba(150,60,160,.55);animation:spinRing 28s linear infinite;pointer-events:none}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.card-float-badge{position:absolute;z-index:3;background:#fff!important;color:#111!important;border:none!important;border-radius:14px!important;padding:10px 16px!important;font-weight:700;font-size:13px;box-shadow:0 14px 40px rgba(76,85,196,.4)}
+.card-float-badge .cfb-dot{background:var(--green)}
+.cfb-tl{top:6px;left:-14px}.cfb-tr{top:70px;right:-20px}
+.hero-card-body{margin-top:14px;border-radius:18px;background:rgba(13,13,13,.7);border:1px solid rgba(76,85,196,.25)}
+/* Section headers: centered pill tag + big title */
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(76,85,196,.12);border:1px solid rgba(76,85,196,.35);color:var(--cyan);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700;letter-spacing:.6px;margin-bottom:14px}
+.section-title{text-align:center;font-size:clamp(30px,4.6vw,52px)}
+.section-sub{text-align:center;margin-left:auto;margin-right:auto;max-width:620px}
+.section-inner>div:first-child{text-align:center}
+.section-inner>div:first-child .section-eyebrow{margin-left:auto;margin-right:auto}
+/* Numbered skill cards */
+.skills-layout{counter-reset:sk}
+.skill-card{counter-increment:sk;padding-top:44px}
+.skill-card::before{content:counter(sk,decimal-leading-zero);position:absolute;top:14px;right:18px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));padding:3px 11px;border-radius:999px}
+/* Offer banner */
+.offer-wrap{padding:0 5%;position:relative;z-index:2;margin:10px 0 70px}
+.offer-bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 26px;border-radius:18px;border:1.5px solid var(--orange);background:linear-gradient(120deg,rgba(243,117,42,.14),rgba(150,60,160,.1));box-shadow:0 0 50px rgba(243,117,42,.2)}
+.offer-tag{display:inline-block;background:var(--orange);color:#111;font-size:11px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.offer-text{font-size:clamp(16px,2.4vw,22px);font-weight:700}
+.offer-btn{background:var(--orange);color:#111;font-weight:800;font-size:14px;padding:13px 26px;border-radius:12px;box-shadow:0 8px 30px rgba(243,117,42,.4);transition:transform .25s}
+.offer-btn:hover{transform:translateY(-3px)}
+
+/* ═══ MISUN-structure layout (your colors) ═══ */
+body{background-image:radial-gradient(rgba(76,85,196,.22) 1px,transparent 1.3px),radial-gradient(ellipse 80% 40% at 50% -5%,rgba(76,85,196,.16),transparent 60%);background-size:34px 34px,auto;background-attachment:fixed}
+.section-title::after{content:'';display:block;width:130px;height:3px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);box-shadow:0 0 14px rgba(76,85,196,.8)}
+.section-title em,.hero-title em{font-style:normal;color:var(--cyan)}
+/* hero: feature box + filled disc behind portrait */
+.hero-feats{background:rgba(13,13,13,.6);border:1px solid rgba(76,85,196,.25);border-radius:18px;padding:12px 18px;max-width:440px;margin-bottom:34px;backdrop-filter:blur(8px)}
+.hf{display:flex;align-items:center;gap:14px;padding:10px 0}
+.hf+.hf{border-top:1px solid rgba(76,85,196,.12)}
+.hf-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(76,85,196,.18);border:1px solid rgba(76,85,196,.4)}
+.hf b{display:block;font-size:14px}.hf span{font-size:12px;color:var(--text2)}
+.avatar-wrap::after{content:'';position:absolute;inset:-6px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));z-index:-1;filter:blur(2px);opacity:.9}
+.cfb-bl{bottom:34px;left:-26px}
+/* services: tool tiles + 3 cards */
+.xsec{position:relative;z-index:2;padding:90px 5%}
+.xin{max-width:1100px;margin:0 auto;text-align:center}
+.tool-tiles{display:flex;gap:18px;justify-content:center;margin:34px 0 10px}
+.tt{width:78px;height:78px;border-radius:20px;display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif;background:var(--surface);border:1px solid rgba(76,85,196,.3);box-shadow:0 0 40px rgba(76,85,196,.2)}
+.tt.ps{color:#31a8ff}.tt img{width:34px}
+.svc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:40px;text-align:left}
+.svc3>div{padding:26px;border-radius:18px;border:1px solid rgba(76,85,196,.25);background:linear-gradient(160deg,rgba(76,85,196,.1),rgba(13,13,13,.85) 60%)}
+.svc3 i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(76,85,196,.18);margin-bottom:14px;font-size:20px}
+.svc3 b{display:block;margin-bottom:6px}.svc3 p{font-size:13px;color:var(--text2);line-height:1.7}
+/* stat pills */
+.pills{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 56px}
+.pill{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:16px;border:1px solid rgba(76,85,196,.3);background:rgba(13,13,13,.7)}
+.pill i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.pill b{font:700 20px 'Space Grotesk',sans-serif;display:block;text-align:left}.pill span{font-size:11px;color:var(--text2)}
+/* timeline */
+.tl{position:relative;max-width:920px;margin:0 auto;text-align:left}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--blue),var(--purple));box-shadow:0 0 14px var(--blue);transform:translateX(-50%)}
+.tli{position:relative;width:calc(50% - 40px);padding:18px 22px;margin-bottom:26px;border-radius:16px;border:1px solid rgba(76,85,196,.3);background:linear-gradient(160deg,rgba(76,85,196,.1),rgba(13,13,13,.9))}
+.tli:nth-child(even){margin-left:auto}
+.tli::after{content:attr(data-n);position:absolute;top:14px;right:-58px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:1.5px solid var(--blue);box-shadow:0 0 18px rgba(76,85,196,.7)}
+.tli:nth-child(even)::after{right:auto;left:-58px}
+.tli b{display:block;margin-bottom:4px}.tli span.tg{display:inline-block;font-size:10px;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(76,85,196,.18);color:var(--cyan);margin-bottom:8px}
+.tli p{font-size:13px;color:var(--text2);line-height:1.7}
+@media(max-width:760px){.tl::before{left:20px}.tli,.tli:nth-child(even){width:auto;margin-left:56px}.tli::after,.tli:nth-child(even)::after{left:-54px;right:auto}.cfb-bl{left:-6px}}
+/* yellow-style offer + footer icon squares */
+.ci-ico{background:linear-gradient(135deg,var(--blue),var(--purple))!important;border-radius:12px!important}
+.btn-secondary,.pcard .pbtn{border-radius:12px}
+
+/* ═══ Animations ═══ */
+@keyframes xfFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes xfSpin{to{transform:rotate(360deg)}}
+@keyframes xfPulse{0%,100%{box-shadow:0 0 0 0 rgba(76,85,196,.6)}70%{box-shadow:0 0 0 14px rgba(76,85,196,0)}}
+@keyframes xfGlow{0%,100%{box-shadow:0 8px 30px rgba(76,85,196,.28)}50%{box-shadow:0 8px 50px rgba(150,60,160,.6)}}
+@keyframes xfShine{to{left:140%}}
+.card-float-badge{animation:xfFloat 4.2s ease-in-out infinite}
+.cfb-tr{animation-delay:-1.4s}.cfb-bl{animation-delay:-2.6s}
+.fchip{position:absolute;z-index:3;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);border:1px solid rgba(76,85,196,.45);font-size:17px;animation:xfFloat 5s ease-in-out infinite;box-shadow:0 0 24px rgba(76,85,196,.3)}
+.fc1{top:20px;left:-30px}.fc2{bottom:90px;left:-36px;animation-delay:-2s}.fc3{top:150px;right:-34px;animation-delay:-3s}
+.orbit{position:absolute;inset:-34px;border-radius:50%;animation:xfSpin 9s linear infinite;pointer-events:none;z-index:2}
+.orbit i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.btn-primary{animation:xfGlow 3s ease-in-out infinite}
+.btn-primary::after,.offer-btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:xfShine 3.2s ease-in-out infinite}
+.offer-btn{position:relative;overflow:hidden}
+.eyebrow-dot,.tli::after{animation:xfPulse 2s infinite}
+.tt{animation:xfFloat 4.5s ease-in-out infinite}.tt+.tt{animation-delay:-2s}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.tli.rv{transform:translateX(-46px)}.tli.rv:nth-child(even){transform:translateX(46px)}
+.rv.in{opacity:1!important;transform:none!important}
+.tl::before{transform-origin:top;transform:translateX(-50%) scaleY(var(--tl,0))}
+.svc3>div,.pill,.skill-card{transition:transform .35s,box-shadow .35s}
+.svc3>div:hover,.pill:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(76,85,196,.3)}
+/* 3D coverflow */
+.cf{position:relative;height:clamp(250px,46vw,400px);perspective:1100px;margin:40px auto 0;max-width:1000px;touch-action:pan-y}
+.cf-i{position:absolute;top:0;left:50%;width:clamp(180px,48%,420px);height:100%;margin-left:calc(clamp(180px,48%,420px)/-2);border-radius:18px;overflow:hidden;border:1px solid rgba(76,85,196,.4);background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s;cursor:pointer}
+.cf-i img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-nav{display:flex;gap:12px;justify-content:center;margin-top:26px}
+.cf-nav button{width:46px;height:42px;border-radius:12px;background:var(--surface2);border:1px solid rgba(76,85,196,.35);color:#fff;font-size:16px;cursor:pointer}
+.cf-nav button:hover{background:var(--blue)}
+/* back-to-top progress ring + dismissible chip */
+#backToTop{background:conic-gradient(var(--blue) calc(var(--p,0)*1%),rgba(76,85,196,.2) 0)!important;isolation:isolate}
+#backToTop::before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--surface2);z-index:-1}
+.xchip{position:fixed;left:14px;bottom:14px;z-index:600;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(13,13,13,.9);border:1px solid rgba(76,85,196,.4);font-size:12px;backdrop-filter:blur(10px);animation:xfFloat 5s ease-in-out infinite}
+.xchip a{color:var(--cyan);font-weight:700}.xchip button{background:none;color:var(--text2);font-size:16px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1425,6 +1542,11 @@ body.bn [data-lang="en"]{display:none}
       <p class="hero-sub" data-lang="en">I craft high-impact social media graphics, promotional posters, and brand campaigns — powered by Photoshop, driven by purpose.</p>
       <p class="hero-sub" data-lang="bn">আমি হাই-ইম্প্যাক্ট সোশ্যাল মিডিয়া গ্রাফিক্স, প্রমোশনাল পোস্টার এবং ব্র্যান্ড ক্যাম্পেইন তৈরি করি — ফটোশপ দিয়ে, উদ্দেশ্য নিয়ে।</p>
 
+      <div class="hero-feats">
+  <div class="hf"><div class="hf-ico">🖼️</div><div><b data-lang="en">Poster &amp; Ad Design</b><b data-lang="bn">পোস্টার ও অ্যাড ডিজাইন</b><span data-lang="en">Commercial campaigns</span><span data-lang="bn">কমার্শিয়াল ক্যাম্পেইন</span></div></div>
+  <div class="hf"><div class="hf-ico">📱</div><div><b data-lang="en">Social Media Creatives</b><b data-lang="bn">সোশ্যাল মিডিয়া ক্রিয়েটিভ</b><span data-lang="en">Brand-ready posts</span><span data-lang="bn">ব্র্যান্ডের জন্য পোস্ট</span></div></div>
+  <div class="hf"><div class="hf-ico">✦</div><div><b data-lang="en">Brand Identity</b><b data-lang="bn">ব্র্যান্ড আইডেন্টিটি</b><span data-lang="en">Logos &amp; visual systems</span><span data-lang="bn">লোগো ও ভিজ্যুয়াল সিস্টেম</span></div></div>
+</div>
       <div class="hero-actions">
         <a href="#work" class="btn-primary btrace">
           <span data-lang="en">View My Work</span><span data-lang="bn">আমার কাজ দেখুন</span>
@@ -1459,11 +1581,13 @@ body.bn [data-lang="en"]{display:none}
         <div class="hero-card-visual">
           <div class="hcv-grid"></div>
           <div class="hcv-glow"></div>
+          <span class="fchip fc1">🎨</span><span class="fchip fc2">◈</span><span class="fchip fc3">✎</span>
+          <div class="card-float-badge cfb-bl"><span data-lang="en">✔ 100% Client Satisfaction</span><span data-lang="bn">✔ ১০০% ক্লায়েন্ট সন্তুষ্টি</span></div>
           <div class="card-float-badge cfb-tl">
             <span class="cfb-dot"></span>
             <span data-lang="en">Open to Work</span><span data-lang="bn">কাজে আগ্রহী</span>
           </div>
-          <div class="avatar-wrap">
+          <div class="avatar-wrap"><span class="orbit"><i></i></span>
             <div class="avatar-inner"><img src="images/profile.jpg" alt="MD Riyaz Molla" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"/></div>
           </div>
           <div class="card-name">MD Riyaz Molla</div>
@@ -1504,6 +1628,33 @@ body.bn [data-lang="en"]{display:none}
 </div>
 
 <!-- PORTFOLIO -->
+<section class="xsec"><div class="xin">
+  <div class="section-eyebrow" data-lang="en">Creative Services</div><div class="section-eyebrow" data-lang="bn">ক্রিয়েটিভ সার্ভিস</div>
+  <h2 class="section-title" data-lang="en">Creative <em>Design</em> Skills</h2><h2 class="section-title" data-lang="bn">ক্রিয়েটিভ <em>ডিজাইন</em> স্কিলস</h2>
+  <p class="section-sub" data-lang="en">Industry-standard tools, applied to real commercial projects.</p><p class="section-sub" data-lang="bn">ইন্ডাস্ট্রি-স্ট্যান্ডার্ড টুলে বাস্তব কমার্শিয়াল প্রজেক্টের কাজ।</p>
+  <div class="tool-tiles"><div class="tt ps">Ps</div><div class="tt"><img src="images/canva-icon.svg" alt="Canva"/></div></div>
+  <div class="svc3">
+    <div><i>🖼️</i><b><span data-lang="en">Poster Design</span><span data-lang="bn">পোস্টার ডিজাইন</span></b><p><span data-lang="en">Eye-catching promotional posters that sell.</span><span data-lang="bn">বিক্রি বাড়ানো আকর্ষণীয় প্রমোশনাল পোস্টার।</span></p></div>
+    <div><i>📢</i><b><span data-lang="en">Ad Campaigns</span><span data-lang="bn">অ্যাড ক্যাম্পেইন</span></b><p><span data-lang="en">High-impact ads for print and social.</span><span data-lang="bn">প্রিন্ট ও সোশ্যালের জন্য হাই-ইম্প্যাক্ট অ্যাড।</span></p></div>
+    <div><i>✦</i><b><span data-lang="en">Brand Identity</span><span data-lang="bn">ব্র্যান্ড আইডেন্টিটি</span></b><p><span data-lang="en">Logos and visuals that people remember.</span><span data-lang="bn">লোগো ও ভিজ্যুয়াল যা মানুষ মনে রাখে।</span></p></div>
+  </div>
+</div></section>
+<section class="xsec" style="padding-top:20px"><div class="xin">
+  <div class="section-eyebrow" data-lang="en">Why Work With Me</div><div class="section-eyebrow" data-lang="bn">কেন আমার সাথে কাজ</div>
+  <h2 class="section-title" data-lang="en">My Design <em>Process</em></h2><h2 class="section-title" data-lang="bn">আমার ডিজাইন <em>প্রসেস</em></h2>
+  <div class="pills">
+    <div class="pill"><i>🎨</i><div><b>200+</b><span><span data-lang="en">Designs</span><span data-lang="bn">ডিজাইন</span></span></div></div>
+    <div class="pill"><i>⭐</i><div><b>100%</b><span><span data-lang="en">Client Satisfaction</span><span data-lang="bn">ক্লায়েন্ট সন্তুষ্টি</span></span></div></div>
+    <div class="pill"><i>📍</i><div><b>Kolkata</b><span><span data-lang="en">India</span><span data-lang="bn">ভারত</span></span></div></div>
+  </div>
+  <div class="tl">
+    <div class="tli" data-n="1"><span class="tg"><span data-lang="en">Step 1</span><span data-lang="bn">ধাপ ১</span></span><b><span data-lang="en">Brief &amp; Research</span><span data-lang="bn">ব্রিফ ও রিসার্চ</span></b><p><span data-lang="en">Understand your brand, goal and audience.</span><span data-lang="bn">আপনার ব্র্যান্ড, লক্ষ্য ও অডিয়েন্স বোঝা।</span></p></div>
+    <div class="tli" data-n="2"><span class="tg"><span data-lang="en">Step 2</span><span data-lang="bn">ধাপ ২</span></span><b><span data-lang="en">Concept</span><span data-lang="bn">কনসেপ্ট</span></b><p><span data-lang="en">Layout and style direction before the final design.</span><span data-lang="bn">ফাইনাল ডিজাইনের আগে লেআউট ও স্টাইল ঠিক করা।</span></p></div>
+    <div class="tli" data-n="3"><span class="tg"><span data-lang="en">Step 3</span><span data-lang="bn">ধাপ ৩</span></span><b><span data-lang="en">Design</span><span data-lang="bn">ডিজাইন</span></b><p><span data-lang="en">Crafting the visuals in Photoshop.</span><span data-lang="bn">ফটোশপে ভিজ্যুয়াল তৈরি।</span></p></div>
+    <div class="tli" data-n="4"><span class="tg"><span data-lang="en">Step 4</span><span data-lang="bn">ধাপ ৪</span></span><b><span data-lang="en">Feedback &amp; Revision</span><span data-lang="bn">ফিডব্যাক ও রিভিশন</span></b><p><span data-lang="en">Refining the work until you are happy.</span><span data-lang="bn">আপনি খুশি না হওয়া পর্যন্ত কাজ পরিমার্জন।</span></p></div>
+    <div class="tli" data-n="5"><span class="tg"><span data-lang="en">Step 5</span><span data-lang="bn">ধাপ ৫</span></span><b><span data-lang="en">Final Delivery</span><span data-lang="bn">ফাইনাল ডেলিভারি</span></b><p><span data-lang="en">Print and web ready files.</span><span data-lang="bn">প্রিন্ট ও ওয়েবের জন্য রেডি ফাইল।</span></p></div>
+  </div>
+</div></section>
 <section id="work" class="work-section">
   <div class="ambient-orb ao-1"></div>
   <div class="ambient-orb ao-2"></div>
@@ -1667,6 +1818,12 @@ body.bn [data-lang="en"]{display:none}
 </section>
 
 <!-- TESTIMONIAL -->
+<section class="xsec"><div class="xin">
+  <div class="section-eyebrow" data-lang="en">Latest Work</div><div class="section-eyebrow" data-lang="bn">সাম্প্রতিক কাজ</div>
+  <h2 class="section-title" data-lang="en">Design <em>Showcase</em></h2><h2 class="section-title" data-lang="bn">ডিজাইন <em>শোকেস</em></h2>
+  <div class="cf" id="cf"><div class="cf-i"><img src="images/washing-machine-cover.webp" alt="Design 1" loading="lazy"/></div><div class="cf-i"><img src="images/johnson-1.jpg" alt="Design 2" loading="lazy"/></div><div class="cf-i"><img src="images/washing-machine-1.webp" alt="Design 3" loading="lazy"/></div><div class="cf-i"><img src="images/johnson-2.jpg" alt="Design 4" loading="lazy"/></div><div class="cf-i"><img src="images/washing-machine-2.webp" alt="Design 5" loading="lazy"/></div><div class="cf-i"><img src="images/johnson-3.jpg" alt="Design 6" loading="lazy"/></div><div class="cf-i"><img src="images/washing-machine-3.webp" alt="Design 7" loading="lazy"/></div><div class="cf-i"><img src="images/johnson-4.jpg" alt="Design 8" loading="lazy"/></div><div class="cf-i"><img src="images/washing-machine-4.webp" alt="Design 9" loading="lazy"/></div></div>
+  <div class="cf-nav"><button id="cfP" aria-label="Previous">←</button><button id="cfN" aria-label="Next">→</button></div>
+</div></section>
 <section id="testimonial" class="testimonial-bg">
   <div class="section-inner">
     <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto">
@@ -1689,6 +1846,12 @@ body.bn [data-lang="en"]{display:none}
 </section>
 
 <!-- CONTACT -->
+<div class="offer-wrap"><div class="offer-bar">
+  <div><span class="offer-tag" data-lang="en">NOW BOOKING</span><span class="offer-tag" data-lang="bn">বুকিং চলছে</span>
+  <div class="offer-text" data-lang="en">Have a project? Let’s make your brand stand out.</div>
+  <div class="offer-text" data-lang="bn">প্রজেক্ট আছে? চলো আপনার ব্র্যান্ডকে আলাদা করে তুলি।</div></div>
+  <a class="offer-btn" href="https://wa.me/919832259757" target="_blank" rel="noopener"><span data-lang="en">Chat on WhatsApp →</span><span data-lang="bn">হোয়াটসঅ্যাপে কথা বলুন →</span></a>
+</div></div>
 <section id="contact" class="contact-bg">
   <div class="ambient-orb ao-2"></div>
   <div class="ambient-orb ao-3"></div>
@@ -2243,6 +2406,29 @@ document.querySelectorAll('.btn-primary,.btn-secondary,.hire-btn,.form-submit').
   })
   btn.addEventListener('mouseleave',()=>{btn.style.transform=''})
 })
+</script>
+<div class="xchip" id="xchip"><span data-lang="en">Open to Work · </span><span data-lang="bn">কাজে আগ্রহী · </span><a href="https://wa.me/919832259757" target="_blank" rel="noopener">WhatsApp</a><button aria-label="Close" onclick="this.parentNode.remove()">×</button></div>
+<script>
+(function(){
+var rv=document.querySelectorAll('.xin>*,.svc3>div,.tli,.pill,.pcard,.skill-card,.hf,.about-layout>*,.ci-item,.cf');
+rv.forEach(function(e){e.classList.add('rv')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);
+ if(x.target.classList.contains('pill')){var b=x.target.querySelector('b'),m=b.textContent.match(/^(\d+)(.*)$/);if(m){var n=+m[1],t=0,st=setInterval(function(){t+=Math.ceil(n/30);if(t>=n){t=n;clearInterval(st)}b.textContent=t+m[2]},40)}}}})},{threshold:.15});
+rv.forEach(function(e){io.observe(e)});
+var tl=document.querySelector('.tl'),bt=document.getElementById('backToTop');
+function sc(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;if(bt)bt.style.setProperty('--p',p);
+ if(tl){var r=tl.getBoundingClientRect(),v=(innerHeight*.7-r.top)/r.height;tl.style.setProperty('--tl',Math.max(0,Math.min(1,v)))}}
+addEventListener('scroll',sc,{passive:true});sc();
+var cf=document.getElementById('cf');if(cf){var it=[].slice.call(cf.children),n=it.length,c=0,tm;
+ function pos(){it.forEach(function(e,k){var d=k-c;if(d>n/2)d-=n;if(d<-n/2)d+=n;var a=Math.abs(d);
+  e.style.transform='translateX('+d*58+'%) translateZ('+(-a*150)+'px) rotateY('+(-d*42)+'deg)';
+  e.style.opacity=a>2?0:1-a*.25;e.style.zIndex=10-a;e.style.pointerEvents=a>2?'none':'auto';e.onclick=function(){c=k;pos()}})}
+ function go(x){c=(c+x+n)%n;pos()}function play(){clearInterval(tm);tm=setInterval(function(){go(1)},2800)}
+ document.getElementById('cfN').onclick=function(){go(1);play()};document.getElementById('cfP').onclick=function(){go(-1);play()};
+ var x0=null;cf.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;clearInterval(tm)},{passive:true});
+ cf.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null}play()});
+ cf.addEventListener('mouseenter',function(){clearInterval(tm)});cf.addEventListener('mouseleave',play);pos();play()}
+})();
 </script>
 </body>
 </html>
