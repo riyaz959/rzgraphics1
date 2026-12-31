@@ -240,6 +240,7 @@ footer{position:relative;overflow:hidden}footer .wrap{position:relative;z-index:
 .btn.wa{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 8px 30px rgba(37,211,102,.35);animation:none}
 .fnote{font-size:12px;color:var(--tx2);text-align:center}
 @media(max-width:520px){.fbtn{grid-template-columns:1fr}}
+.fstat{font-size:13px;text-align:center;min-height:0;font-weight:600}.fstat.ok{color:#25d366}.fstat.err{color:#f58a4a}.btn[disabled]{opacity:.7;pointer-events:none}
 </style>
 </head>
 <body>
@@ -359,6 +360,7 @@ footer{position:relative;overflow:hidden}footer .wrap{position:relative;z-index:
 <div><div class="fl2"><span data-lang="en">What do you need?</span><span data-lang="bn">কী ডিজাইন দরকার?</span></div><div class="opts"><button type="button" class="opt on" data-v="Social Media Post"><span data-lang="en">Social Media Post</span><span data-lang="bn">সোশ্যাল মিডিয়া পোস্ট</span></button><button type="button" class="opt" data-v="YouTube Thumbnail"><span data-lang="en">YouTube Thumbnail</span><span data-lang="bn">ইউটিউব থাম্বনেইল</span></button><button type="button" class="opt" data-v="Flyer / Poster"><span data-lang="en">Flyer / Poster</span><span data-lang="bn">ফ্লায়ার / পোস্টার</span></button><button type="button" class="opt" data-v="Advertisement"><span data-lang="en">Advertisement</span><span data-lang="bn">অ্যাডভার্টাইজমেন্ট</span></button><button type="button" class="opt" data-v="Branding"><span data-lang="en">Branding</span><span data-lang="bn">ব্র্যান্ডিং</span></button><button type="button" class="opt" data-v="Other"><span data-lang="en">Other</span><span data-lang="bn">অন্যান্য</span></button></div></div>
 <div class="fld"><textarea id="fg" rows="4" placeholder=" " required></textarea><label for="fg"><span data-lang="en">Tell me about your project</span><span data-lang="bn">প্রজেক্ট সম্পর্কে লিখুন</span></label></div>
 <div class="fbtn"><button type="button" class="btn wa" id="sw"><svg class="i"><use href="#i-wa"/></svg><span data-lang="en">Send on WhatsApp</span><span data-lang="bn">হোয়াটসঅ্যাপে পাঠান</span></button><button type="button" class="btn" id="sm"><svg class="i"><use href="#i-ml"/></svg><span data-lang="en">Send by Email</span><span data-lang="bn">ইমেইলে পাঠান</span></button></div>
+<p class="fstat" id="fst" role="status"></p>
 <p class="fnote"><span data-lang="en">Your message opens ready-to-send in WhatsApp or your email app.</span><span data-lang="bn">আপনার মেসেজ রেডি অবস্থায় WhatsApp বা ইমেইল অ্যাপে খুলবে।</span></p></form></div>
 </div></section>
 
@@ -419,7 +421,14 @@ function getMsg(){var fn=d.getElementById('fn'),fg=d.getElementById('fg'),fe=d.g
  if(!ok)return null;var n=fn.value.trim(),e=fe.value.trim();
  return{n:n,e:e,t:'Hi Riyaz, I am '+n+(e?' ('+e+')':'')+'.\nProject: '+sel+'\n\n'+fg.value.trim()}}
 d.getElementById('sw').onclick=function(){var m=getMsg();if(m)window.open('https://wa.me/919832259757?text='+encodeURIComponent(m.t),'_blank')};
-d.getElementById('sm').onclick=function(){var m=getMsg();if(m)location.href='mailto:mollariyaz118@gmail.com?subject='+encodeURIComponent('Project inquiry: '+sel+' - '+m.n)+'&body='+encodeURIComponent(m.t)};
+d.getElementById('sm').onclick=function(){var m=getMsg();if(!m)return;var b=this,st=d.getElementById('fst'),lab=b.innerHTML,subj='Project inquiry: '+sel+' - '+m.n;
+ function fallback(){st.className='fstat err';st.textContent=h.lang=='bn'?'সরাসরি পাঠানো যায়নি। Gmail খুলছি, সেখান থেকে পাঠিয়ে দিন।':'Could not send directly. Opening Gmail so you can send it there.';
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=mollariyaz118@gmail.com&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(m.t),'_blank')}
+ b.disabled=true;b.textContent=h.lang=='bn'?'পাঠানো হচ্ছে…':'Sending…';st.className='fstat';st.textContent='';
+ fetch('https://formsubmit.co/ajax/mollariyaz118@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:m.n,email:m.e||'not-provided@example.com',project:sel,message:m.t,_subject:subj,_captcha:'false',_template:'table'})})
+ .then(function(r){return r.json()}).then(function(j){b.disabled=false;b.innerHTML=lab;
+  if(j&&(j.success===true||j.success==='true')){st.className='fstat ok';st.textContent=h.lang=='bn'?'✓ ইমেইল পাঠানো হয়েছে! শিগগিরই উত্তর দেব।':'✓ Email sent! I will reply soon.';d.getElementById('fg').value=''}else fallback()})
+ .catch(function(){b.disabled=false;b.innerHTML=lab;fallback()})};
 d.getElementById('fm').onsubmit=function(e){e.preventDefault()};
 })();
 </script>
